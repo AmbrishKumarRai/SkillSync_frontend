@@ -1,0 +1,199 @@
+<div class="container mt-4 fade-in">
+  <h2>Admin Dashboard</h2>
+  
+  <div class="tabs mt-3 mb-4">
+    <button class="btn" [class.btn-primary]="activeTab === 'employees'" [class.btn-outline]="activeTab !== 'employees'" (click)="setTab('employees')">Manage Employees</button>
+    <button class="btn ms-2" [class.btn-primary]="activeTab === 'skills'" [class.btn-outline]="activeTab !== 'skills'" (click)="setTab('skills')">Manage Skills</button>
+    <button class="btn ms-2" [class.btn-primary]="activeTab === 'projects'" [class.btn-outline]="activeTab !== 'projects'" (click)="setTab('projects')">Manage Projects</button>
+  </div>
+
+  <div *ngIf="activeTab === 'employees'" class="row">
+    <div class="col-md-4">
+      <div class="card">
+        <h4>Create New User</h4>
+        <form (submit)="createEmployee()">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control" [(ngModel)]="empName" name="empName" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Employee ID</label>
+            <input type="text" class="form-control" [(ngModel)]="empId" name="empId" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control" [(ngModel)]="empPassword" name="empPassword" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Role</label>
+            <select class="form-control" [(ngModel)]="empRole" name="empRole">
+              <option value="EMPLOYEE">Employee</option>
+              <option value="HR">HR Manager</option>
+              <option value="PROJECT_MANAGER">Project Manager</option>
+              <option value="ADMIN">Admin</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-success btn-block">Create User</button>
+        </form>
+      </div>
+    </div>
+    <div class="col-md-8">
+      <div class="card">
+        <h4>System Users</h4>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Emp. ID</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let u of users">
+              <td>{{u.userId}}</td>
+              <td>{{u.name}}</td>
+              <td>{{u.employeeId}}</td>
+              <td><span class="badge badge-allocated">{{u.role}}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="activeTab === 'skills'" class="row">
+    <div class="col-md-4">
+      <div class="card">
+        <h4>Add System Skill</h4>
+        <form (submit)="createSkill()">
+          <div class="form-group">
+            <label class="form-label">Skill Name (e.g. Java, Python)</label>
+            <input type="text" class="form-control" [(ngModel)]="skillName" name="skillName" required>
+          </div>
+          <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+            <input type="checkbox" [(ngModel)]="skillTestRequired" name="skillTestRequired" id="testReq">
+            <label for="testReq" class="form-label mb-0">Requires Online Test?</label>
+          </div>
+          <button type="submit" class="btn btn-success btn-block mt-3">Add Skill</button>
+        </form>
+      </div>
+    </div>
+    <div class="col-md-8">
+      <div class="card">
+        <h4>Available Skills</h4>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Skill Name</th>
+              <th>Verification Method</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let s of skills">
+              <td>{{s.id}}</td>
+              <td><strong>{{s.name}}</strong></td>
+              <td>
+                <span *ngIf="s.testRequired" class="badge badge-pending">Online Test</span>
+                <span *ngIf="!s.testRequired" class="badge badge-allocated">Certificate Upload</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="activeTab === 'projects'" class="row">
+    <div class="col-md-4">
+      <div class="card">
+        <h4>Create New Project</h4>
+        <form (submit)="createProject()">
+          <div class="form-group">
+            <label class="form-label">Project Name</label>
+            <input type="text" class="form-control" [(ngModel)]="projName" name="projName" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" [(ngModel)]="projDesc" name="projDesc"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Required Skills (Comma separated)</label>
+            <input type="text" class="form-control" [(ngModel)]="projSkills" name="projSkills" placeholder="Ex: Java, Spring Boot">
+          </div>
+          <div class="row" style="display:flex; margin: 0 -0.5rem">
+            <div class="col-md-6 form-group" style="width:50%; padding:0 0.5rem">
+              <label class="form-label">Min. Exp.</label>
+              <input type="number" class="form-control" [(ngModel)]="projExp" name="projExp">
+            </div>
+            <div class="col-md-6 form-group" style="width:50%; padding:0 0.5rem">
+              <label class="form-label">Duration</label>
+              <input type="text" class="form-control" [(ngModel)]="projDuration" name="projDuration" placeholder="Ex: 6 months">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-success btn-block mt-2">Create Project</button>
+        </form>
+      </div>
+    </div>
+    <div class="col-md-8">
+      <div *ngIf="!currentProject" class="card">
+        <h4>Project Requisitions</h4>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Project Name</th>
+              <th>Req. Skills</th>
+              <th>Duration</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of projects">
+              <td><strong>{{p.name}}</strong><br><small class="text-muted">{{p.description}}</small></td>
+              <td>{{p.requiredSkills}}</td>
+              <td>{{p.duration}}</td>
+              <td>
+                <button class="btn btn-sm btn-outline-primary" (click)="viewMatches(p)">View Matches</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div *ngIf="currentProject" class="card fade-in">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4>Matches for {{currentProject.name}}</h4>
+          <button class="btn btn-sm btn-outline" (click)="currentProject = null">Back</button>
+        </div>
+        <p class="text-muted">Required: {{currentProject.requiredSkills}}</p>
+        
+        <table class="table mt-3">
+          <thead>
+            <tr>
+              <th>Employee Name</th>
+              <th>Department</th>
+              <th>Experience</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let mp of matchingProfiles">
+              <td><strong>{{mp.user.name}}</strong></td>
+              <td>{{mp.department}}</td>
+              <td>{{mp.experience}} yrs</td>
+              <td>
+                <button class="btn btn-sm btn-success" (click)="allocateUser(mp.id)">Allocate Resource</button>
+              </td>
+            </tr>
+            <tr *ngIf="matchingProfiles.length === 0">
+              <td colspan="4" class="text-center text-muted p-4">
+                No matching verified employees found for these skill requirements.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

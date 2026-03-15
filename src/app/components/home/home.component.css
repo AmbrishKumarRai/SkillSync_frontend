@@ -1,0 +1,64 @@
+.hero {
+  padding: 6rem 0;
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+.hero p.lead {
+  font-size: 1.25rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.btn-lg {
+  padding: 0.75rem 2rem;
+  font-size: 1.25rem;
+  border-radius: 50px;
+}
+
+.features {
+  padding: 4rem 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -1rem;
+}
+
+.col-md-4 {
+  width: 33.333%;
+  padding: 0 1rem;
+}
+
+.card {
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.footer {
+  padding: 2rem 0;
+  background-color: var(--dark);
+  color: white;
+  margin-top: 2rem;
+}
+
+.footer p {
+  color: #adb5bd !important;
+}
+
+@media (max-width: 768px) {
+  .col-md-4 {
+    width: 100%;
+  }
+}

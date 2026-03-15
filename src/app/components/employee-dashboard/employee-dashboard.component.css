@@ -1,0 +1,58 @@
+.tabs {
+  display: flex;
+  gap: 10px;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 10px;
+}
+
+.mx-auto {
+  margin: 0 auto;
+}
+
+.d-flex { display: flex; }
+.justify-content-between { justify-content: space-between; }
+.align-items-center { align-items: center; }
+.flex-fill { flex: 1 1 auto; }
+.float-right { float: right; }
+.cursor-pointer { cursor: pointer; }
+
+.list-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.list-group-item {
+  position: relative;
+  display: block;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  margin-bottom: 0.5rem;
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.list-group-item:hover {
+  background-color: var(--light);
+}
+
+.text-success { color: var(--success); }
+
+/* Modal Styles */
+.modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 500px;
+  background: white;
+}

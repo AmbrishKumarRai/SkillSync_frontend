@@ -1,0 +1,30 @@
+<div class="login-container fade-in">
+  <div class="card login-card">
+    <div class="text-center mb-3">
+      <h2>SkillSync Login</h2>
+      <p class="text-muted">Enter your employee credentials to access your portal</p>
+    </div>
+    
+    <div *ngIf="errorMessage" class="alert alert-danger mb-3">
+      {{ errorMessage }}
+    </div>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label class="form-label">Employee ID</label>
+        <input type="text" class="form-control" [(ngModel)]="employeeId" name="employeeId" required placeholder="Ex: emp123">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-control" [(ngModel)]="password" name="password" required placeholder="********">
+      </div>
+      
+      <button type="submit" class="btn btn-primary btn-block mt-2">Login to Portal</button>
+    </form>
+
+    <div class="text-center mt-3" style="font-size: 0.85rem; color: var(--text-muted)">
+      <p>Note: Registration is not available. Please contact your administrator if you do not have an account.</p>
+    </div>
+  </div>
+</div>

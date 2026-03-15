@@ -1,0 +1,20 @@
+<nav class="navbar">
+  <div class="container navbar-container">
+    <a routerLink="/" class="navbar-brand">
+      <span class="brand-text">SkillSync</span>
+    </a>
+    <div class="navbar-nav">
+      <ng-container *ngIf="!authService.isLoggedIn()">
+        <a routerLink="/login" class="nav-link">Login</a>
+      </ng-container>
+      <ng-container *ngIf="authService.isLoggedIn()">
+        <a [routerLink]="['/', getDashboardLink()]" class="nav-link">Dashboard</a>
+        <a href="javascript:void(0)" (click)="logout()" class="nav-link text-danger">Logout</a>
+      </ng-container>
+    </div>
+  </div>
+</nav>
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>

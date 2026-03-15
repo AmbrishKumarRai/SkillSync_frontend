@@ -1,0 +1,46 @@
+.tabs {
+  display: flex;
+  gap: 10px;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 10px;
+}
+
+.ms-2 {
+  margin-left: 0.5rem;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--secondary);
+  border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+  background-color: var(--light);
+}
+
+.col-md-8 {
+  width: 66.666%;
+  padding: 0 1rem;
+}
+
+.col-md-6 {
+  width: 50%;
+  padding: 0 1rem;
+}
+
+.btn-outline-primary {
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  background: transparent;
+}
+
+.btn-outline-primary:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+}

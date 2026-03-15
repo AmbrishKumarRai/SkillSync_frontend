@@ -1,0 +1,29 @@
+.tabs {
+  display: flex;
+  gap: 10px;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 10px;
+}
+
+.ms-2 { margin-left: 0.5rem; }
+.mr-2 { margin-right: 0.5rem; }
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--secondary);
+  border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+  background-color: var(--light);
+}
+
+.btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+}
+
+.col-12 {
+  width: 100%;
+  padding: 0 1rem;
+}

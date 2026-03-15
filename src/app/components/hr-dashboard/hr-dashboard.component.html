@@ -1,0 +1,86 @@
+<div class="container mt-4 fade-in">
+  <h2>HR Dashboard</h2>
+  
+  <div class="tabs mt-3 mb-4">
+    <button class="btn" [class.btn-primary]="activeTab === 'profiles'" [class.btn-outline]="activeTab !== 'profiles'" (click)="setTab('profiles')">Pending Profiles</button>
+    <button class="btn ms-2" [class.btn-primary]="activeTab === 'skills'" [class.btn-outline]="activeTab !== 'skills'" (click)="setTab('skills')">Pending Skill Certificates</button>
+  </div>
+
+  <div *ngIf="activeTab === 'profiles'" class="row">
+    <div class="col-12">
+      <div class="card">
+        <h4>Profiles Pending Verification</h4>
+        <table class="table mt-3">
+          <thead>
+            <tr>
+              <th>Employee ID</th>
+              <th>Name</th>
+              <th>Department</th>
+              <th>Designation</th>
+              <th>Experience</th>
+              <th>Resume</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of pendingProfiles">
+              <td>{{p.user.employeeId}}</td>
+              <td><strong>{{p.user.name}}</strong><br><small class="text-muted">{{p.email}}</small></td>
+              <td>{{p.department}}</td>
+              <td>{{p.designation}}</td>
+              <td>{{p.experience}} yrs</td>
+              <td>
+                <a *ngIf="p.resumePath" [href]="'http://localhost:8080/uploads/' + p.resumePath" target="_blank">View Resume</a>
+                <span *ngIf="!p.resumePath" class="text-muted">No resume</span>
+              </td>
+              <td style="min-width: 180px;">
+                <button class="btn btn-sm btn-success mr-2" (click)="verifyProfile(p.id, true)">Approve</button>
+                <button class="btn btn-sm btn-danger ms-2" (click)="verifyProfile(p.id, false)">Reject</button>
+              </td>
+            </tr>
+            <tr *ngIf="pendingProfiles.length === 0">
+              <td colspan="7" class="text-center text-muted">No profiles pending verification.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="activeTab === 'skills'" class="row">
+    <div class="col-12">
+      <div class="card">
+        <h4>Skill Certificates Pending Verification</h4>
+        <table class="table mt-3">
+          <thead>
+            <tr>
+              <th>Employee Name</th>
+              <th>Skill</th>
+              <th>Certificate Document</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- We'd normally populate the employee details, but for this simple POC we might just have the employee profile ID unless we eager loaded. The EmployeeSkill has `employeeProfile` mapping. -->
+            <tr *ngFor="let s of pendingSkills">
+              <td>{{s.employeeProfile?.user?.name || s.employeeProfile?.id}}</td>
+              <td><strong>{{s.skill.name}}</strong></td>
+              <td>
+                <!-- To view certificate, we'd need another endpoint to get the Certificate entity path, or we can assume it's attached via backref. 
+                     For current simplicity, we will just show the action buttons. -->
+                <span class="text-muted">Certificate uploaded</span>
+              </td>
+              <td>
+                <button class="btn btn-sm btn-success mr-2" (click)="verifySkill(s.id, true)">Approve</button>
+                <button class="btn btn-sm btn-danger ms-2" (click)="verifySkill(s.id, false)">Reject</button>
+              </td>
+            </tr>
+            <tr *ngIf="pendingSkills.length === 0">
+              <td colspan="4" class="text-center text-muted">No skill certificates pending verification.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

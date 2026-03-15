@@ -1,0 +1,100 @@
+<div class="container mt-4 fade-in">
+  <h2>Project Manager Dashboard</h2>
+  
+  <div class="tabs mt-3 mb-4">
+    <button class="btn btn-primary">Manage Projects</button>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card">
+        <h4>Create New Project</h4>
+        <form (submit)="createProject()">
+          <div class="form-group">
+            <label class="form-label">Project Name</label>
+            <input type="text" class="form-control" [(ngModel)]="projName" name="projName" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" [(ngModel)]="projDesc" name="projDesc"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Required Skills (Comma separated)</label>
+            <input type="text" class="form-control" [(ngModel)]="projSkills" name="projSkills" placeholder="Ex: Java, Spring Boot">
+          </div>
+          <div class="row" style="display:flex; margin: 0 -0.5rem">
+            <div class="col-md-6 form-group" style="width:50%; padding:0 0.5rem">
+              <label class="form-label">Min. Exp.</label>
+              <input type="number" class="form-control" [(ngModel)]="projExp" name="projExp">
+            </div>
+            <div class="col-md-6 form-group" style="width:50%; padding:0 0.5rem">
+              <label class="form-label">Duration</label>
+              <input type="text" class="form-control" [(ngModel)]="projDuration" name="projDuration" placeholder="Ex: 6 months">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-success btn-block mt-2">Create Project</button>
+        </form>
+      </div>
+    </div>
+    
+    <div class="col-md-8">
+      <div *ngIf="!currentProject" class="card">
+        <h4>Project Requisitions</h4>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Project Name</th>
+              <th>Req. Skills</th>
+              <th>Duration</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of projects">
+              <td><strong>{{p.name}}</strong><br><small class="text-muted">{{p.description}}</small></td>
+              <td>{{p.requiredSkills}}</td>
+              <td>{{p.duration}}</td>
+              <td>
+                <button class="btn btn-sm btn-outline-primary" (click)="viewMatches(p)">View Matches</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div *ngIf="currentProject" class="card fade-in">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4>Matches for {{currentProject.name}}</h4>
+          <button class="btn btn-sm btn-outline" (click)="currentProject = null">Back</button>
+        </div>
+        <p class="text-muted">Required: {{currentProject.requiredSkills}}</p>
+        
+        <table class="table mt-3">
+          <thead>
+            <tr>
+              <th>Employee Name</th>
+              <th>Department</th>
+              <th>Experience</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let mp of matchingProfiles">
+              <td><strong>{{mp.user.name}}</strong></td>
+              <td>{{mp.department}}</td>
+              <td>{{mp.experience}} yrs</td>
+              <td>
+                <button class="btn btn-sm btn-success" (click)="allocateUser(mp.id)">Allocate Resource</button>
+              </td>
+            </tr>
+            <tr *ngIf="matchingProfiles.length === 0">
+              <td colspan="4" class="text-center text-muted p-4">
+                No matching verified employees found for these skill requirements.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
